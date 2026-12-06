@@ -224,6 +224,7 @@ ${body}
 <a class="fab" href="${wa("Olá! Vim pelo site da Moby Cell e gostaria de um orçamento.")}" data-track="flutuante" aria-label="Falar no WhatsApp">${WAI(34)}</a>
 <nav class="dock" aria-label="Contato rápido">
   <a class="dw" href="${wa("Olá! Vim pelo site da Moby Cell e gostaria de um orçamento.")}" data-track="barra-mobile">${WAI(30)}<span><small>WhatsApp</small><strong>(41) 99133-2951</strong></span></a>
+  <a class="js-route" href="${MAPS}" target="_blank" rel="noopener">${ic("pin")} Rota</a>
 </nav>
 <div class="ck" id="ck" role="dialog" aria-label="Cookies"><p>Usamos cookies para medir visitas e anúncios. Veja a <a href="/privacidade">Política de Privacidade</a>.</p><div class="b"><button class="btn btn-red" type="button" data-ck="yes">Aceitar</button><button class="btn" type="button" data-ck="no">Recusar</button></div></div>
 <script src="/assets/js/config.js?v=${V}"></script>

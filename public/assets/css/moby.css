@@ -145,10 +145,14 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
 .g-rating .st{color:#ffc21a;letter-spacing:1px}
 .g-rating:hover{background:rgba(255,255,255,.14)}
 
-/* Barra fixa do celular: só WhatsApp */
-@media (max-width:1039px){
-  .dock{grid-template-columns:1fr!important}
-  .dock a.dw{justify-content:center!important;padding-left:0!important;min-height:58px}
+/* Barra fixa do celular: WhatsApp + Rota, fundo claro */
+@media(max-width:1039px){
+  .dock{grid-template-columns:1.7fr 1fr!important;gap:10px!important;background:#fff!important;border-top:1px solid #e3e3ea;box-shadow:0 -6px 22px rgba(0,0,0,.12)!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+  .dock a{min-height:56px}
+  .dock a.dw{color:#fff!important;justify-content:center!important;padding-left:0!important;gap:10px!important}
   .dock a.dw span{display:inline-flex;gap:6px;align-items:baseline}
-  .dock a.dw small,.dock a.dw strong{display:inline!important;font-size:16px!important}
+  .dock a.dw small,.dock a.dw strong{display:inline!important;font-size:15px!important}
+  .dock a:not(.dw){background:#fff!important;color:#121214!important;border:1.5px solid #121214!important}
 }
+
+@media(max-width:1039px){.dock{grid-template-columns:1.9fr 1fr!important}.dock a.dw{gap:8px!important;padding:0 6px!important}.dock a.dw small,.dock a.dw strong{font-size:14px!important}.dock a.dw span{gap:5px;white-space:nowrap}}

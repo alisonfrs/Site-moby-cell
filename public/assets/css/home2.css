@@ -83,14 +83,25 @@
   .s2-cta .btn,.where-cta .btn{width:100%;justify-content:center}
 }
 
-/* Barra fixa do celular: só WhatsApp, largura total */
+/* Barra fixa do celular: WhatsApp + Rota, fundo claro */
 @media(max-width:1039px){
-  .dock{grid-template-columns:1fr!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important}
-  .dock a.dw{justify-content:center!important;padding-left:0!important;gap:12px!important;min-height:58px}
-  .dock a.dw small{display:inline!important;font-size:16px!important}
-  .dock a.dw strong{display:inline!important;font-size:16px!important}
+  .dock{grid-template-columns:1.7fr 1fr!important;gap:10px!important;background:#fff!important;border-top:1px solid #e3e3ea;box-shadow:0 -6px 22px rgba(0,0,0,.12)!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+  .dock a{min-height:56px}
+  .dock a.dw{color:#fff!important;justify-content:center!important;padding-left:0!important;gap:10px!important}
   .dock a.dw span{display:inline-flex;gap:6px;align-items:baseline}
+  .dock a.dw small,.dock a.dw strong{display:inline!important;font-size:15px!important}
+  .dock a:not(.dw){background:#fff!important;color:#121214!important;border:1.5px solid #121214!important}
 }
+
+/* Topo menos escuro */
+.hero{background:radial-gradient(130% 100% at 0% 0%,#b3000f 0%,#5c0510 42%,#26262c 85%)}
+.hero-img{filter:brightness(1.18) contrast(1.04)}
+@media(max-width:900px){
+  .hero::after{background:linear-gradient(90deg,rgba(20,8,10,.6) 0,rgba(20,8,10,.35) 55%,rgba(20,8,10,0) 100%)!important}
+  .hero-img{opacity:1!important}
+}
+.trust{background:#1c1c22}
+
 /* Primeira tela do celular mais enxuta */
 @media(max-width:700px){
   .trust ul{padding:16px 0;gap:12px 10px}
@@ -99,5 +110,18 @@
   .trust b{font-size:13px}
   .trust span{display:none}
   .g-rating{margin-bottom:14px}
-  .hero .ctas{margin-top:20px}
 }
+.hero-img{filter:brightness(1.1)}
+@media(max-width:900px){.hero::after{background:linear-gradient(90deg,rgba(20,8,10,.72) 0,rgba(20,8,10,.45) 55%,rgba(20,8,10,.05) 100%)!important}}
+
+@media(max-width:1039px){
+  .dock{grid-template-columns:1.9fr 1fr!important}
+  .dock a.dw{gap:8px!important;padding:0 6px!important}
+  .dock a.dw svg{width:28px!important;height:28px!important}
+  .dock a.dw small,.dock a.dw strong{font-size:14px!important}
+  .dock a.dw span{gap:5px;white-space:nowrap}
+}
+.hero{background:radial-gradient(130% 100% at 0% 0%,#c40012 0%,#7a0713 40%,#3a3a44 90%)}
+.hero-img{filter:brightness(1.25) contrast(1.05)}
+@media(max-width:900px){.hero::after{background:linear-gradient(90deg,rgba(30,8,12,.62) 0,rgba(30,8,12,.32) 55%,rgba(30,8,12,0) 100%)!important}}
+.trust{background:#26262d}
