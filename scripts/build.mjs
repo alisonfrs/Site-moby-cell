@@ -182,8 +182,8 @@ function layout({ path, title, desc, body, ld = [], index = true, current }) {
 ${index ? "" : '<meta name="robots" content="noindex,follow">'}
 <meta name="theme-color" content="#0b0b0d">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<link rel="icon" href="/favicon.png?v=3" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Moby Cell">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
@@ -199,7 +199,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" translate="no" aria-label="Moby Cell — início"><img src="/assets/img/home/logo-icon.svg?v=2" width="48" height="48" alt=""><span><b>Moby <span>Cell</span></b><small>Assistência Técnica e Serviços</small></span></a>
+  <a class="brand" href="/" translate="no" aria-label="Moby Cell — início"><img src="/assets/img/brand/moby-icon-branco-120.webp?v=3" width="48" height="48" alt=""><span><b>Moby <span>Cell</span></b><small>Assistência Técnica e Serviços</small></span></a>
   <nav class="tnav" aria-label="Principal">${TNAV.map(([h, t]) => `<a href="${h}"${h === current ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   <a class="wa-pill" href="${wa("Olá! Vim pelo site da Moby Cell e gostaria de um orçamento.")}" data-track="header">${WAI(30)}<span><small>WhatsApp</small><strong>(41) 99133-2951</strong></span></a>
   <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
