@@ -125,3 +125,12 @@
 .hero-img{filter:brightness(1.25) contrast(1.05)}
 @media(max-width:900px){.hero::after{background:linear-gradient(90deg,rgba(30,8,12,.62) 0,rgba(30,8,12,.32) 55%,rgba(30,8,12,0) 100%)!important}}
 .trust{background:#26262d}
+
+/* Sombra atrás das letras do topo (legibilidade sobre a foto) */
+.hero h1,.hero-copy>p,.hero .lead{text-shadow:0 2px 6px rgba(0,0,0,.65),0 0 22px rgba(0,0,0,.55)}
+.hero .g-rating{text-shadow:0 1px 4px rgba(0,0,0,.6);background:rgba(0,0,0,.35)}
+.hero .btn-ghost{background:rgba(0,0,0,.28);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+@media(max-width:900px){
+  .hero-copy{position:relative}
+  .hero-copy::before{content:"";position:absolute;inset:-20px -24px -10px;z-index:-1;background:radial-gradient(90% 80% at 30% 45%,rgba(0,0,0,.5),rgba(0,0,0,0) 75%);pointer-events:none}
+}
