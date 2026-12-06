@@ -82,3 +82,22 @@
   .where{grid-template-columns:1fr}
   .s2-cta .btn,.where-cta .btn{width:100%;justify-content:center}
 }
+
+/* Barra fixa do celular: só WhatsApp, largura total */
+@media(max-width:1039px){
+  .dock{grid-template-columns:1fr!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important}
+  .dock a.dw{justify-content:center!important;padding-left:0!important;gap:12px!important;min-height:58px}
+  .dock a.dw small{display:inline!important;font-size:16px!important}
+  .dock a.dw strong{display:inline!important;font-size:16px!important}
+  .dock a.dw span{display:inline-flex;gap:6px;align-items:baseline}
+}
+/* Primeira tela do celular mais enxuta */
+@media(max-width:700px){
+  .trust ul{padding:16px 0;gap:12px 10px}
+  .trust li{gap:8px}
+  .trust svg{width:22px;height:22px}
+  .trust b{font-size:13px}
+  .trust span{display:none}
+  .g-rating{margin-bottom:14px}
+  .hero .ctas{margin-top:20px}
+}

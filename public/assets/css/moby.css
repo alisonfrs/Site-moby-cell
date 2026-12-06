@@ -144,3 +144,11 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
 .g-rating b{font-size:15px}
 .g-rating .st{color:#ffc21a;letter-spacing:1px}
 .g-rating:hover{background:rgba(255,255,255,.14)}
+
+/* Barra fixa do celular: só WhatsApp */
+@media (max-width:1039px){
+  .dock{grid-template-columns:1fr!important}
+  .dock a.dw{justify-content:center!important;padding-left:0!important;min-height:58px}
+  .dock a.dw span{display:inline-flex;gap:6px;align-items:baseline}
+  .dock a.dw small,.dock a.dw strong{display:inline!important;font-size:16px!important}
+}
