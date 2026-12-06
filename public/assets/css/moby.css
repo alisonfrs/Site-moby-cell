@@ -156,3 +156,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
 }
 
 @media(max-width:1039px){.dock{grid-template-columns:1.9fr 1fr!important}.dock a.dw{gap:8px!important;padding:0 6px!important}.dock a.dw small,.dock a.dw strong{font-size:14px!important}.dock a.dw span{gap:5px;white-space:nowrap}}
+
+/* Logo horizontal oficial */
+.brand img.logo-h,.top .brand img.logo-h{width:auto;height:54px;max-width:60vw;object-fit:contain}
+.foot .brand img.logo-h{height:40px}
+@media(max-width:700px){.brand img.logo-h,.top .brand img.logo-h{height:48px}}

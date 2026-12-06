@@ -134,3 +134,8 @@
   .hero-copy{position:relative}
   .hero-copy::before{content:"";position:absolute;inset:-20px -24px -10px;z-index:-1;background:radial-gradient(90% 80% at 30% 45%,rgba(0,0,0,.5),rgba(0,0,0,0) 75%);pointer-events:none}
 }
+
+/* Logo horizontal oficial */
+.brand img.logo-h,.top .brand img.logo-h{width:auto;height:54px;max-width:60vw;object-fit:contain}
+.foot .brand img.logo-h{height:40px}
+@media(max-width:700px){.brand img.logo-h,.top .brand img.logo-h{height:48px}}
