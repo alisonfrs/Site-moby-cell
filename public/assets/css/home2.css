@@ -1,0 +1,84 @@
+/* Página inicial: seções limpas e focadas em orçamento pelo WhatsApp */
+.s2{padding:64px 0;background:#fff;color:var(--text)}
+.s2.alt{background:var(--paper)}
+.s2-head{max-width:720px;margin:0 0 32px}
+.s2-head.row{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.s2-head h2,.where-card h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.s2-head h2 span,.where-card h2 span{color:var(--red)}
+.s2-head p{margin:0;color:var(--muted);font-size:17px}
+.s2-cta{margin-top:32px;display:flex;justify-content:center}
+
+/* faixa de confiança */
+.trust{background:var(--ink);color:#fff;border-top:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust li{display:flex;gap:12px;align-items:center}
+.trust svg{flex:none;color:var(--red-2)}
+.trust b{display:block;font-size:15px;line-height:1.2}
+.trust span{display:block;font-size:13px;color:#b9b9c2}
+
+/* serviços */
+.svc3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e6e6ec;border-radius:20px;padding:26px;box-shadow:0 8px 28px rgba(10,10,20,.06)}
+.svc-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff0f1;color:var(--red)}
+.svc-card h3{font-family:var(--display);font-size:22px;margin:6px 0 0}
+.svc-card p{margin:0 0 8px;color:var(--muted);flex:1}
+.svc-card .btn{width:100%;justify-content:center}
+.svc-more{font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;align-self:center}
+.also{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.also>span{font-weight:700;margin-right:4px}
+.chip{display:inline-block;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #dcdce4;color:var(--text);font-weight:600;font-size:14px;text-decoration:none}
+.chip:hover{border-color:var(--red);color:var(--red)}
+
+/* como funciona */
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps3 li{background:#fff;border-radius:18px;padding:24px;border:1px solid #e6e6ec}
+.steps3 b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:18px;margin-bottom:12px}
+.steps3 h3{font-family:var(--display);font-size:19px;margin:0 0 6px}
+.steps3 p{margin:0;color:var(--muted)}
+
+/* avaliações */
+.g-rating.dark{color:var(--text);background:#fff;border:1px solid #dcdce4;margin:0}
+.rev3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev3 .rev{margin:0;background:#f6f6f8;padding:22px;border-radius:18px;display:flex;flex-direction:column}
+.rev3 .rev blockquote{font-size:16px;flex:1;margin:8px 0 14px}
+.rv-more{margin:22px 0 0;text-align:center}
+.rv-more a{font-weight:700;color:var(--red)}
+
+/* galeria compacta */
+.home4 .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.home4 .work-grid figure{grid-column:auto!important;grid-row:auto!important;order:0!important;margin:0;aspect-ratio:3/4;border-radius:16px;overflow:hidden;position:relative;background:#111}
+.home4 .work-grid img,.home4 .work-grid video{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:auto}
+.home4 .work-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+
+/* orçamento */
+#pedir .quote{margin-top:0}
+
+/* onde estamos */
+.where{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
+.where-card dl{margin:0 0 22px;display:grid;gap:14px}
+.where-card dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.where-card dd{margin:2px 0 0;font-size:16px}
+.where-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-line{display:inline-flex;align-items:center;min-height:56px;padding:10px 24px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.where-img{margin:0}
+.where-img img{width:100%;height:auto;border-radius:20px;display:block}
+.where-img figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* FAQ */
+.faq-wrap{max-width:860px}
+.faq-card details{border-bottom:1px solid #e6e6ec;padding:16px 4px}
+.faq-card summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq-card details p{margin:10px 0 0;color:var(--muted)}
+
+.about-seo{background:var(--paper);padding:40px 0}
+.about-seo p{margin:0 0 12px;color:var(--muted);font-size:14px;max-width:860px}
+
+@media(max-width:900px){
+  .s2{padding:44px 0}
+  .trust ul{grid-template-columns:1fr 1fr;gap:16px}
+  .svc3,.steps3,.rev3{grid-template-columns:1fr}
+  .home4 .work-grid{grid-template-columns:1fr 1fr}
+  .where{grid-template-columns:1fr}
+  .s2-cta .btn,.where-cta .btn{width:100%;justify-content:center}
+}

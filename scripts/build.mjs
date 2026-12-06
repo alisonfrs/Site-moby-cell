@@ -15,7 +15,7 @@ const WA = "5541991332951";
 const MAPS = "https://www.google.com/maps/place/Moby+Cell+Assistencia+t%C3%A9cnica+Celulares/@-25.5840198,-49.3230281,17z/data=!4m6!3m5!1s0x94dcfc2a0990a4cf:0x7839fd71f4723732!8m2!3d-25.5840247!4d-49.3204532!16s%2Fg%2F11q484tv8z";
 const ADDR = { street: "Rua Ângelo Tozim, 239", hood: "Campo de Santana", city: "Curitiba", uf: "PR", cep: "81490-030" };
 // Horários conforme o Perfil da Empresa no Google (conferido em 20/11/2026). Atualizar aqui se mudarem.
-const HOURS = [["Segunda a sexta", "9h30 às 17h"], ["Sábado", "9h30 às 13h"], ["Domingo", "Fechado"]];
+const HOURS = [["Segunda a sexta", "9h30 às 20h"], ["Sábado", "9h30 às 13h"], ["Domingo", "Fechado"]];
 const NB = (s) => s.replace(/(\d)h(\d*) às (\d)/g, "$1h$2&nbsp;às&nbsp;$3");
 const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -114,7 +114,7 @@ function localBusiness(full = false) {
     knowsAbout: ["Conserto de celular", "Troca de tela de celular", "Troca de bateria de celular", "Troca de conector de carga", "Formatação de notebook e computador", "Impressão e xerox", "Canecas e brindes personalizados"],
     paymentAccepted: "Dinheiro, cartão, Pix",
     openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "17:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "20:00" },
       { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:30", closes: "13:00" },
     ],
     hasOfferCatalog: {
@@ -237,7 +237,7 @@ ${body}
 }
 
 // Nota do Perfil da Empresa no Google (conferida em 20/11/2026). Atualizar quando mudar.
-const GRATING = `<a class="g-rating" href="https://www.google.com/maps/place/Moby+Cell+Assistencia+t%C3%A9cnica+Celulares/@-25.5840198,-49.3230281,17z/data=!4m6!3m5!1s0x94dcfc2a0990a4cf:0x7839fd71f4723732!8m2!3d-25.5840247!4d-49.3204532!16s%2Fg%2F11q484tv8z" target="_blank" rel="noopener" aria-label="Nota 4,8 de 5 com 44 avaliações no Google"><b>4,8</b><span class="st" aria-hidden="true">★★★★★</span><span>44 avaliações no Google</span></a>`;
+const GRATING = `<a class="g-rating" href="https://www.google.com/maps/place/Moby+Cell+Assistencia+t%C3%A9cnica+Celulares/@-25.5840198,-49.3230281,17z/data=!4m6!3m5!1s0x94dcfc2a0990a4cf:0x7839fd71f4723732!8m2!3d-25.5840247!4d-49.3204532!16s%2Fg%2F11q484tv8z" target="_blank" rel="noopener" aria-label="Nota 4,8 de 5 com 46 avaliações no Google"><b>4,8</b><span class="st" aria-hidden="true">★★★★★</span><span>46 avaliações no Google</span></a>`;
 const TICKS = ["Garantia de até 1 ano, conforme a peça e o serviço", "Orçamento antes do reparo", "Loja física no bairro, atendimento também pelo WhatsApp"];
 function hero({ h1, lead, btns, img, alt = "", badge = "Orçamento antes do reparo", ticks = TICKS }) {
   return `<section class="hero"><div class="wrap hero-grid"><div class="hero-txt">${GRATING}<h1>${h1}</h1><p class="lead">${lead}</p><div class="btns">${btns}</div><ul class="ticks">${ticks.map((t) => `<li>${ic("check")}${t}</li>`).join("")}</ul></div><div class="hero-vis${(HERO_IMG[img] || [])[3] ? " contain" : ""}"><img src="${HERO_IMG[img] ? "/assets/img/home/" + HERO_IMG[img][0] + "?v=2" : IMG + img}" alt="${alt || HERO_ALT[img] || ""}" width="${HERO_IMG[img] ? HERO_IMG[img][1] : 1200}" height="${HERO_IMG[img] ? HERO_IMG[img][2] : 900}" fetchpriority="high"><span class="badge">${ic("shield")} ${badge}</span></div></div></section>`;
@@ -282,13 +282,11 @@ const figure = (k, cls = "") => { const p = PHOTO[k]; return `<figure class="${c
 const videoFig = (cls = "") => `<figure class="vid ${cls}"><video controls muted playsinline preload="none" poster="${VIDEO.poster}" width="720" height="1280" aria-label="${esc(VIDEO.label)}"><source src="${VIDEO.src}" type="video/mp4"></video><figcaption>${VIDEO.cap}</figcaption></figure>`;
 const videoLD = () => ({ "@context": "https://schema.org", "@type": "VideoObject", name: "Troca de tela de iPhone na Moby Cell", description: "iPhone com a tela nova ao lado da tela trincada que foi trocada, na bancada da Moby Cell, no Campo de Santana, Curitiba.", thumbnailUrl: [SITE + VIDEO.poster], contentUrl: SITE + VIDEO.src, uploadDate: "2026-12-06T10:00:00-03:00", duration: "PT6S" });
 // Grade da página inicial (12 colunas). Fica entre os marcadores GALERIA em public/index.html.
-const galleryHome = () => `<section class="sec work" id="trabalhos">
+const galleryHome = () => `<section class="s2 alt work home4" id="trabalhos">
     <div class="wrap">
-      <div class="work-head"><h2>O trabalho da <span>Moby Cell</span> de perto</h2><p>Fotos reais da loja e de reparos feitos no Campo de Santana, em Curitiba.</p></div>
+      <div class="s2-head"><h2>Serviço feito <span>na loja</span></h2><p>Fotos reais de reparos da Moby Cell, no Campo de Santana, em Curitiba.</p></div>
       <div class="work-grid">
-        ${figure("fachada", "w8 wide")}${figure("antes", "w4 fill")}
-        ${videoFig("w4 tall")}${figure("bateria", "w4 fill")}${figure("telas", "w4 fill")}
-        ${figure("pronto", "w4 tall")}${figure("rua", "w8 fill")}
+        ${videoFig()}${figure("antes")}${figure("pronto")}${figure("bateria")}
       </div>
     </div>
   </section>
@@ -311,7 +309,7 @@ const WAG = (t, tr) => `<a class="btn btn-wa" href="${wa(t)}" data-track="${tr}"
 // ---------------------------------------------------------------- HOME
 const homeFaq = [
   ["Onde fica a Moby Cell?", `Na ${ADDR.street}, ${ADDR.hood}, ${ADDR.city}–${ADDR.uf}. É uma loja física de bairro, com atendimento presencial e pelo WhatsApp.`],
-  ["Qual o horário de atendimento?", "Segunda a sexta, das 9h30 às 17h, e sábado, das 9h30 às 13h. Domingo fechado. Em datas especiais os horários podem mudar, então confirme pelo WhatsApp."],
+  ["Qual o horário de atendimento?", "Segunda a sexta, das 9h30 às 20h, e sábado, das 9h30 às 13h. Domingo fechado. Em datas especiais os horários podem mudar, então confirme pelo WhatsApp."],
   ["Vocês fazem conserto de celular?", "Sim. Avaliamos o aparelho, passamos o orçamento e só começamos o reparo depois da sua autorização. Os reparos mais comuns são troca de tela, bateria e conector de carga, conforme o modelo e a disponibilidade da peça. Nem todo defeito tem reparo viável, e avisamos isso no orçamento."],
   ["Vocês formatam notebook e computador?", "Sim, fazemos formatação de notebooks e computadores. Esse é o único serviço que realizamos nesses equipamentos: não fazemos reparo de peças ou de hardware."],
   ["Fazem impressão de documentos, xerox e plastificação?", "Sim, conforme a disponibilidade do dia. Consulte pelo WhatsApp e, se quiser, envie o arquivo antes de vir à loja."],
@@ -400,7 +398,7 @@ function repairPage({ path, name, title, desc, h1, lead, about, signs, steps, fa
     ["Tem garantia?", GAR],
     [`Onde fazer ${name.toLowerCase()} perto do Tatuquara, da Caximba ou do Umbará?`, `Na Moby Cell, na ${ADDR.street}, no ${ADDR.hood}, região sul de Curitiba. Recebemos na loja clientes do Campo de Santana, Tatuquara, Caximba, Umbará, Ganchinho, Sítio Cercado e da Cidade Industrial (CIC). Use o botão Como chegar para ver a rota.`],
     ["Onde fica a loja?", `Na ${ADDR.street}, ${ADDR.hood}, ${ADDR.city}–${ADDR.uf}, CEP ${ADDR.cep}. Atendemos moradores do Campo de Santana e de bairros vizinhos, como Tatuquara, Caximba e Umbará.`],
-    ["Qual o horário de atendimento?", "Segunda a sexta, das 9h30 às 17h, e sábado, das 9h30 às 13h. Domingo fechado."],
+    ["Qual o horário de atendimento?", "Segunda a sexta, das 9h30 às 20h, e sábado, das 9h30 às 13h. Domingo fechado."],
   ];
   add({
     path, file: path.slice(1) + ".html", current: "/conserto-de-celular",
@@ -602,7 +600,7 @@ ${hero({ img: "hero-loja.jpg",
 // ---------------------------------------------------------------- CONTATO
 const ctFaq = [
   ["Qual o endereço da Moby Cell?", `${ADDR.street}, ${ADDR.hood}, ${ADDR.city}–${ADDR.uf}, CEP ${ADDR.cep}.`],
-  ["Qual o horário de funcionamento?", "Segunda a sexta, das 9h30 às 17h. Sábado, das 9h30 às 13h. Domingo fechado. Em datas especiais os horários podem mudar, então confirme pelo WhatsApp."],
+  ["Qual o horário de funcionamento?", "Segunda a sexta, das 9h30 às 20h. Sábado, das 9h30 às 13h. Domingo fechado. Em datas especiais os horários podem mudar, então confirme pelo WhatsApp."],
   ["Qual o WhatsApp da Moby Cell?", "(41) 99133-2951."],
 ];
 add({
