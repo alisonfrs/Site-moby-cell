@@ -24,7 +24,9 @@ const TEL = "+5541991332951";
 const INSTAGRAM = "https://www.instagram.com/mobycell_/";
 // Bairros vizinhos citados no site e nos dados estruturados (SEO local).
 const HOODS = ["Campo de Santana", "Tatuquara", "Caximba", "Umbará"];
-const placeLD = () => [...HOODS.map((n) => ({ "@type": "Place", name: `${n}, Curitiba – PR` })), { "@type": "City", name: "Curitiba" }];
+// Bairros próximos, fora da lista principal. Regionais da Prefeitura: Tatuquara (Campo de Santana, Caximba, Tatuquara) e Bairro Novo (Ganchinho, Sítio Cercado, Umbará).
+const REGION = ["Ganchinho", "Sítio Cercado", "Cidade Industrial (CIC)"];
+const placeLD = () => [...HOODS, ...REGION].map((n) => ({ "@type": "Place", name: `${n}, Curitiba – PR` })).concat([{ "@type": "City", name: "Curitiba" }]);
 const pad = (n) => String(n).padStart(2, "0");
 
 const I = {
@@ -99,7 +101,7 @@ function localBusiness(full = false) {
     name: "Moby Cell",
     ...(full ? { alternateName: "Moby Cell Assistência técnica Celulares" } : {}),
     url: SITE,
-    image: `${SITE}/assets/img/og.png`,
+    image: [`${SITE}/assets/img/galeria/fachada-moby-cell-campo-de-santana.webp`, `${SITE}/assets/img/og.png`],
     logo: `${SITE}/assets/img/logo-512.png`,
     telephone: "+5541991332951",
     description: "Conserto de celular, formatação de notebook e computador, impressões, xerox, plastificação, produtos personalizados e ponto de atendimento Shopee no Campo de Santana, Curitiba.",
@@ -191,6 +193,7 @@ ${index ? "" : '<meta name="robots" content="noindex,follow">'}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
 <link rel="stylesheet" href="/assets/css/moby.css?v=${V}">
+<link rel="stylesheet" href="/assets/css/galeria.css?v=${V}">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
 </head>
 <body>
@@ -228,6 +231,7 @@ ${body}
 <script src="/assets/js/config.js?v=${V}"></script>
 <script src="/assets/js/main.js?v=${V}" defer></script>
 <script src="/assets/js/moby.js?v=${V}" defer></script>
+<script src="/assets/js/galeria.js?v=${V}" defer></script>
 </body>
 </html>`;
 }
@@ -246,7 +250,7 @@ const infobar = () => `<section class="infobar"><div class="wrap"><div class="ib
   <div>${ic("clock")}<div><h3>Horário de atendimento</h3><p>${HOURS.slice(0, 2).map(([d, h]) => `${d}: ${NB(h)}`).join("<br>")}<br>Domingo: fechado</p></div></div>
   <div>${ic("box")}<div><h3>Ponto Shopee</h3><p>${SHOPEE}</p></div></div>
 </div></div></section>`;
-const bairros = () => `<section class="sec alt"><div class="wrap"><div class="shead"><h2>Atendimento no <em>Campo de Santana</em> e região</h2><p>A Moby Cell fica na ${ADDR.street}, no Campo de Santana, região sul de Curitiba. Atendemos na loja moradores do Campo de Santana e dos bairros vizinhos, como Tatuquara, Caximba e Umbará.</p></div><ul class="index">${HOODS.map((h, i) => `<li class="plain"><div><span class="n">${pad(i + 1)}</span><h3>${h}</h3></div></li>`).join("")}</ul><p class="small" style="margin-top:16px">Atendimento presencial na loja. Não fazemos atendimento a domicílio. <a href="${MAPS}" target="_blank" rel="noopener">Ver rota no Google Maps</a></p></div></section>`;
+const bairros = () => `<section class="sec alt"><div class="wrap"><div class="shead"><h2>Atendimento no <em>Campo de Santana</em> e região</h2><p>A Moby Cell fica na ${ADDR.street}, no Campo de Santana, região sul de Curitiba. Atendemos na loja moradores do Campo de Santana e dos bairros vizinhos, como Tatuquara, Caximba e Umbará, e também quem vem de Ganchinho, Sítio Cercado e da Cidade Industrial (CIC), na região sul de Curitiba.</p></div><ul class="index">${HOODS.map((h, i) => `<li class="plain"><div><span class="n">${pad(i + 1)}</span><h3>${h}</h3></div></li>`).join("")}</ul><p class="small" style="margin-top:16px">Atendimento presencial na loja. Não fazemos atendimento a domicílio. <a href="${MAPS}" target="_blank" rel="noopener">Ver rota no Google Maps</a></p></div></section>`;
 const waBtn = (t, tr, label = "Chamar no WhatsApp") => `<a class="btn btn-wa" href="${wa(t)}" data-track="${tr}">${ic("chat")} ${label}</a>`;
 const bento = () => `<div class="bento">
   <a class="bx main" href="/conserto-de-celular"><h3>Assistência técnica de celulares</h3><p>Avaliamos o aparelho, passamos o orçamento e só reparamos com a sua autorização.</p><ul class="chips2"><li>Troca de tela</li><li>Bateria</li><li>Conector de carga</li></ul><span class="more-l">Conheça o serviço ${ic("arrow")}</span><img src="${IMG}card-celular.png" alt="" width="600" height="600" loading="lazy"></a>
@@ -260,6 +264,45 @@ const DIFF = ["Loja física no bairro", "Atendimento presencial", "Orçamento an
 const confianca = () => `<section class="sec"><div class="wrap trustg"><div><div class="eyebrow">Por que a Moby Cell</div><h2>Atendimento de quem mora e trabalha no&nbsp;bairro</h2><ul class="diff" style="margin-top:20px">${DIFF.map((t) => `<li>${ic("check")}<span>${t}</span></li>`).join("")}</ul></div><div><p class="small" style="margin:0 0 10px">Avaliações de clientes no Google, no texto original.</p><div class="revs">${reviews.map(([n, d, t]) => `<figure class="rev"><p>${t}</p><figcaption><span class="score">5/5</span> · ${n} · ${d}</figcaption></figure>`).join("")}</div><p class="small" style="margin-top:12px"><a href="${MAPS}" target="_blank" rel="noopener">Ver todas as avaliações no Google Maps</a></p></div></div></section>`;
 const localizacao = () => `<section class="sec alt"><div class="wrap locg"><div class="loc-card"><div class="eyebrow">Localização</div><h2>Venha até a loja</h2><dl><div><dt>Endereço</dt><dd>${ADDR.street}<br>${ADDR.hood}, ${ADDR.city}–${ADDR.uf} · CEP ${ADDR.cep}</dd></div><div><dt>Horário</dt><dd>${hoursHtml()}<br><span class="small" style="font-weight:400">Em datas especiais os horários podem mudar. Confirme pelo WhatsApp.</span></dd></div><div><dt>Contato</dt><dd><a href="${wa("Olá! Vim pelo site da Moby Cell.")}" data-track="localizacao">WhatsApp (41)&nbsp;99133-2951</a></dd></div></dl><div class="btns"><a class="btn btn-red" href="${MAPS}" target="_blank" rel="noopener">${ic("pin")} Como chegar</a>${waBtn("Olá! Vim pelo site da Moby Cell.", "localizacao-btn")}</div></div><iframe class="map" title="Mapa da Moby Cell" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent("Rua Ângelo Tozim, 239, Curitiba")}&output=embed"></iframe></div></section>`;
 const ctaBand = () => `<section class="cta-band"><div class="wrap cta-in"><div><h2>Precisa de um orçamento?</h2><p>Conte o que você precisa e respondemos pelo WhatsApp.</p></div><a class="btn btn-w" href="${wa("Olá! Vim pelo site da Moby Cell e quero um orçamento.")}" data-track="faixa-final">${ic("chat")} Solicitar orçamento pelo WhatsApp</a></div></section>`;
+
+
+// ---------------------------------------------------------------- GALERIA E INSTAGRAM
+// Fotos reais da loja (public/assets/img/galeria). A placa da moto da fachada já foi borrada.
+const GAL = "/assets/img/galeria/";
+const PHOTO = {
+  fachada: { f: "fachada-moby-cell-campo-de-santana.webp", w: 1400, h: 788, alt: "Fachada da Moby Cell, assistência técnica de celulares na Rua Ângelo Tozim, no Campo de Santana, Curitiba", cap: "A loja, na Rua Ângelo Tozim, no Campo de Santana" },
+  rua: { f: "fachada-moby-cell-rua-angelo-tozim.webp", w: 1400, h: 788, alt: "Loja Moby Cell vista da rua, assistência técnica de celular no Campo de Santana, Curitiba", cap: "Como chegar: a loja vista da rua" },
+  antes: { f: "troca-de-tela-celular-antes-e-depois.webp", w: 1000, h: 1000, alt: "Troca de tela de celular Motorola: antes, com linhas e manchas na tela, e depois, com a tela nova funcionando", cap: "Troca de tela: antes e depois" },
+  pronto: { f: "celular-com-tela-nova-pronto.webp", w: 1000, h: 1333, alt: "Celular Motorola ligando normalmente com a tela nova, na bancada da Moby Cell", cap: "Celular pronto, com a tela nova" },
+  telas: { f: "tela-quebrada-e-tela-nova-celular.webp", w: 390, h: 520, alt: "Tela de celular trincada ao lado de uma tela nova usada na troca", cap: "Tela trincada e tela nova" },
+  bateria: { f: "troca-de-bateria-iphone.webp", w: 1100, h: 1467, alt: "iPhone aberto na bancada da Moby Cell, com a bateria à mostra, para a troca de bateria", cap: "Troca de bateria de iPhone" },
+};
+const VIDEO = { src: GAL + "troca-de-tela-iphone.mp4", poster: GAL + "troca-de-tela-iphone-poster.webp", cap: "Troca de tela de iPhone", label: "Vídeo: iPhone com a tela nova ao lado da tela trincada que foi trocada, na bancada da Moby Cell" };
+const figure = (k, cls = "") => { const p = PHOTO[k]; return `<figure class="${cls}"><img src="${GAL}${p.f}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${p.cap}</figcaption></figure>`; };
+const videoFig = (cls = "") => `<figure class="vid ${cls}"><video controls muted playsinline preload="none" poster="${VIDEO.poster}" width="720" height="1280" aria-label="${esc(VIDEO.label)}"><source src="${VIDEO.src}" type="video/mp4"></video><figcaption>${VIDEO.cap}</figcaption></figure>`;
+const videoLD = () => ({ "@context": "https://schema.org", "@type": "VideoObject", name: "Troca de tela de iPhone na Moby Cell", description: "iPhone com a tela nova ao lado da tela trincada que foi trocada, na bancada da Moby Cell, no Campo de Santana, Curitiba.", thumbnailUrl: [SITE + VIDEO.poster], contentUrl: SITE + VIDEO.src, uploadDate: "2026-12-06T10:00:00-03:00", duration: "PT6S" });
+// Grade da página inicial (12 colunas). Fica entre os marcadores GALERIA em public/index.html.
+const galleryHome = () => `<section class="sec work" id="trabalhos">
+    <div class="wrap">
+      <div class="work-head"><h2>O trabalho da <span>Moby Cell</span> de perto</h2><p>Fotos reais da loja e de reparos feitos no Campo de Santana, em Curitiba.</p></div>
+      <div class="work-grid">
+        ${figure("fachada", "w8 wide")}${figure("antes", "w4 fill")}
+        ${videoFig("w4 tall")}${figure("bateria", "w4 fill")}${figure("telas", "w4 fill")}
+        ${figure("pronto", "w4 tall")}${figure("rua", "w8 fill")}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json">${JSON.stringify(videoLD())}</script>`;
+// Grade compacta para as páginas de serviço.
+const galleryCompact = (keys, { video = false, title = "Fotos de reparos feitos na loja", sub = "" } = {}) => `<section class="sec work compact"><div class="wrap"><div class="work-head"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><div class="work-grid">${video ? videoFig() : ""}${keys.map((k) => figure(k)).join("")}</div></div></section>`;
+const insta = () => `<section class="sec insta" id="instagram"><div class="wrap">
+  <div class="work-head"><h2>Acompanhe a Moby Cell no <span>Instagram</span></h2><p>Últimos trabalhos e novidades da loja em @mobycell_.</p></div>
+  <div class="insta-box" data-insta-feed data-src="/assets/data/instagram.json">
+    <div class="insta-grid"></div>
+    <div class="insta-cta"><a class="ig-btn" href="${INSTAGRAM}" target="_blank" rel="noopener me">Seguir @mobycell_ no Instagram</a><button class="ig-btn ghost insta-load" type="button" hidden>Mostrar os últimos posts aqui</button></div>
+    <p class="insta-note small" hidden>Ao mostrar os posts, o Instagram pode gravar cookies no seu navegador.</p>
+  </div>
+</div></section>`;
 
 const pages = [];
 const add = (p) => pages.push(p);
@@ -323,6 +366,7 @@ ${hero({ img: "hero-celular.jpg",
   h1: "Conserto de celular com orçamento claro <em>antes de começar</em>",
   lead: "Tela quebrada, bateria que não dura ou celular que não carrega? Descreva o problema e receba o orçamento. Você só autoriza o reparo se concordar.",
   btns: `<a class="btn btn-red" href="#orcamento">Pedir orçamento</a>${waBtn("Olá! Quero um orçamento de conserto de celular. Modelo: ", "celular-hero")}` })}
+${galleryCompact(["antes", "bateria", "telas"], { video: true, title: "Reparos de celular feitos na loja", sub: "Fotos reais de trocas de tela e de bateria na bancada da Moby Cell." })}
 ${rowsSec("Reparos mais comuns", [["Troca de tela", `Tela quebrada, trincada ou touch sem resposta. <a href="/troca-de-tela-celular" style="color:#fff;text-decoration:underline">Saiba mais</a>`], ["Troca de bateria", `Bateria que descarrega rápido ou está estufada. <a href="/troca-de-bateria-celular" style="color:#fff;text-decoration:underline">Saiba mais</a>`], ["Conector de carga", `Quando o celular não carrega direito. <a href="/conector-de-carga-celular" style="color:#fff;text-decoration:underline">Saiba mais</a>`]])}
 
 <section class="sec"><div class="wrap">
@@ -350,10 +394,11 @@ ${bairros()}
 // Uma página por busca comum ("troca de tela", "troca de bateria", "conector de carga"),
 // todas com as mesmas regras: sem preço, sem prazo prometido, garantia "de até 1 ano, conforme a peça e o serviço".
 const GAR = "A garantia é de até 1 ano e varia conforme a peça e o serviço. O prazo de garantia do seu conserto é informado no orçamento.";
-function repairPage({ path, name, title, desc, h1, lead, about, signs, steps, faqItems, wa: waText }) {
+function repairPage({ path, name, title, desc, h1, lead, about, signs, steps, faqItems, wa: waText, gallery = null }) {
   const fq = [...faqItems,
     ["Quanto custa?", "O valor depende do modelo do celular e da peça. Envie o modelo pelo WhatsApp ou pelo formulário e passamos o orçamento. Você só autoriza se concordar."],
     ["Tem garantia?", GAR],
+    [`Onde fazer ${name.toLowerCase()} perto do Tatuquara, da Caximba ou do Umbará?`, `Na Moby Cell, na ${ADDR.street}, no ${ADDR.hood}, região sul de Curitiba. Recebemos na loja clientes do Campo de Santana, Tatuquara, Caximba, Umbará, Ganchinho, Sítio Cercado e da Cidade Industrial (CIC). Use o botão Como chegar para ver a rota.`],
     ["Onde fica a loja?", `Na ${ADDR.street}, ${ADDR.hood}, ${ADDR.city}–${ADDR.uf}, CEP ${ADDR.cep}. Atendemos moradores do Campo de Santana e de bairros vizinhos, como Tatuquara, Caximba e Umbará.`],
     ["Qual o horário de atendimento?", "Segunda a sexta, das 9h30 às 17h, e sábado, das 9h30 às 13h. Domingo fechado."],
   ];
@@ -375,6 +420,7 @@ ${hero({ img: "hero-celular.jpg", h1, lead,
   </ul></div>
 </div></section>
 ${rowsSec("Sinais de que você precisa do serviço", signs.map((t) => [t[0], t[1]]), "alt")}
+${gallery ? galleryCompact(gallery.keys, gallery) : ""}
 <section class="sec"><div class="wrap">${folio(2, "Como funciona")}<h2 style="margin-bottom:clamp(24px,4vw,40px)">Do contato à&nbsp;entrega.</h2>${rows(steps)}</div></section>
 <section class="sec alt"><div class="wrap two">
   <div>${folio(3, "Orçamento", "")}<h2>Peça o orçamento.</h2>
@@ -398,10 +444,11 @@ repairPage({
   h1: "Troca de tela de celular no <em>Campo de Santana</em>",
   lead: "Tela quebrada, trincada ou com o touch falhando? Fazemos a troca da tela do seu celular na loja, com orçamento antes do reparo.",
   about: ["Trocamos a tela (display e touch) de celulares das marcas mais comuns, como Samsung, Motorola, Xiaomi e iPhone, conforme o modelo e a disponibilidade da peça.", "Antes de começar, avaliamos o aparelho e informamos o valor, o prazo estimado e a garantia. Recomendamos fazer o backup dos seus dados antes de qualquer reparo."],
-  signs: [["Tela trincada ou quebrada", "Vidro rachado, com pontas soltas ou estilhaçado."], ["Touch que não responde", "Partes da tela não funcionam ou o celular clica sozinho."], ["Manchas, linhas ou tela preta", "A imagem falha, aparece com listras ou some com o celular ligado."]],
+  signs: [["Tela trincada ou quebrada", "Vidro rachado, com pontas soltas ou estilhaçado."], ["Touch que não responde", "Partes da tela não funcionam ou o celular clica sozinho."], ["Manchas, linhas ou tela preta", "A imagem falha, aparece com listras ou some com o celular ligado."], ["Caiu e a tela quebrou", "Depois de uma queda, com vidro quebrado, tela trincada ou imagem falhando."]],
   steps: STEPS,
   faqItems: [["Vale a pena trocar a tela?", "Depende do modelo e do estado do aparelho. Na avaliação dizemos se compensa e, se não compensar, avisamos no orçamento."], ["Vou perder meus dados na troca de tela?", "Normalmente a troca de tela não apaga os dados, mas recomendamos fazer o backup antes de qualquer reparo."]],
   wa: "Olá! Quero um orçamento de troca de tela. Modelo do celular: ",
+  gallery: { keys: ["antes", "pronto", "telas"], video: true, title: "Trocas de tela feitas na loja", sub: "Fotos reais de trocas de tela de celular na bancada da Moby Cell." },
 });
 repairPage({
   path: "/troca-de-bateria-celular", name: "Troca de bateria de celular",
@@ -410,10 +457,11 @@ repairPage({
   h1: "Troca de bateria de celular no <em>Campo de Santana</em>",
   lead: "Bateria que não dura, celular desligando com carga ou bateria estufada? Trocamos a bateria do seu celular na loja, com orçamento antes.",
   about: ["Fazemos a troca de bateria de celulares das marcas mais comuns, como Samsung, Motorola, Xiaomi e iPhone, conforme o modelo e a disponibilidade da peça.", "Se a bateria estiver estufada (tampa levantando ou tela saindo do lugar), pare de usar e de carregar o aparelho e traga à loja o quanto antes."],
-  signs: [["Descarrega muito rápido", "A carga não dura o dia, mesmo com uso leve."], ["Desliga sozinho", "O celular apaga com carga sobrando ou só funciona na tomada."], ["Bateria estufada", "A tampa levanta, a tela descola ou o aparelho esquenta demais."]],
+  signs: [["Descarrega muito rápido", "A carga não dura o dia, mesmo com uso leve."], ["Desliga sozinho", "O celular apaga com carga sobrando ou só funciona na tomada."], ["Bateria estufada", "A tampa levanta, a tela descola ou o aparelho esquenta demais."], ["Carrega e não chega a 100%", "O celular carrega, mas a porcentagem trava ou despenca de repente."]],
   steps: STEPS,
   faqItems: [["Como sei se o problema é a bateria?", "Os sinais mais comuns são a carga que acaba rápido e o celular desligando sozinho. Na avaliação confirmamos se é a bateria, o conector ou outro defeito."], ["Bateria estufada é perigoso?", "Sim, pode ser. Pare de usar e de carregar o aparelho e traga à loja para avaliação."]],
   wa: "Olá! Quero um orçamento de troca de bateria. Modelo do celular: ",
+  gallery: { keys: ["bateria", "fachada"], title: "Troca de bateria na bancada da Moby Cell", sub: "iPhone aberto para a troca de bateria e a loja onde o serviço é feito." },
 });
 repairPage({
   path: "/conector-de-carga-celular", name: "Conserto do conector de carga",
@@ -426,6 +474,7 @@ repairPage({
   steps: STEPS,
   faqItems: [["Pode ser só o cabo ou o carregador?", "Pode. Antes de trocar o conector, testamos com outros cabos e carregadores e verificamos se há sujeira na entrada."], ["O celular também não aparece no computador. É o conector?", "Pode ser. O conector de carga também é usado para dados. Avaliamos e informamos no orçamento."]],
   wa: "Olá! Meu celular não está carregando. Quero um orçamento. Modelo do celular: ",
+  gallery: { keys: ["fachada", "rua"], title: "Onde fica a loja", sub: "A Moby Cell fica na Rua Ângelo Tozim, 239, no Campo de Santana." },
 });
 
 // ---------------------------------------------------------------- FORMATAÇÃO
@@ -613,6 +662,7 @@ add({
   <p>Os dados enviados pelo formulário ficam no sistema de gestão da loja, hospedado em provedor de nuvem. Não vendemos seus dados. A conversa pelo WhatsApp é tratada pela plataforma da Meta, conforme a política dela.</p>
   <h2 ${h2p}>4. Cookies e medição</h2>
   <p>Se você aceitar, usamos cookies do Google (Analytics e Google Ads) para medir visitas e a eficácia dos anúncios. Se recusar, o site funciona normalmente, sem esses cookies.</p>
+  <p>Se você clicar em "Mostrar os últimos posts aqui", o site carrega os posts do Instagram, e o Instagram (Meta) pode gravar cookies no seu navegador, conforme a política dele. Sem esse clique, e sem ter aceitado cookies, nada do Instagram é carregado.</p>
   <p>Independentemente dos cookies, contamos as visitas e os cliques nos botões (WhatsApp, Ligar, Rota) de forma anônima: guardamos só a página, o tipo de clique, a origem da visita (por exemplo, Google ou Instagram) e um código aleatório que dura enquanto a aba estiver aberta. Não guardamos nome, telefone, endereço de IP nem cookies para isso.</p>
   <h2 ${h2p}>5. Seus direitos</h2>
   <p>Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados. Basta nos chamar pelo <a href="${wa("Olá! Quero exercer meus direitos sobre dados pessoais (LGPD).")}">WhatsApp (41)&nbsp;99133-2951</a>.</p>
@@ -628,6 +678,14 @@ add({
   body: `<section class="sec"><div class="wrap" style="max-width:720px"><h1>Página não encontrada.</h1><p class="lead" style="margin-top:24px">O endereço pode ter mudado. Volte ao início ou fale com a gente.</p><div class="btns"><a class="btn btn-red" href="/">Ir para o início</a>${WAG("Olá!", "404")}</div></div></section>`,
 });
 
+// A página inicial é feita à mão. Só a galeria entre os marcadores abaixo é gerada aqui.
+import { readFileSync } from "node:fs";
+{
+  const f = join(OUT, "index.html");
+  const html = readFileSync(f, "utf8");
+  const next = html.replace(/<!--GALERIA:start-->[\s\S]*?<!--GALERIA:end-->/, () => `<!--GALERIA:start-->\n  ${galleryHome()}\n  <!--GALERIA:end-->`).replace(/<!--INSTAGRAM:start-->[\s\S]*?<!--INSTAGRAM:end-->/, () => `<!--INSTAGRAM:start-->\n  ${insta()}\n  <!--INSTAGRAM:end-->`);
+  if (next !== html) writeFileSync(f, next);
+}
 for (const p of pages) {
   if (p.static) continue;
   const f = join(OUT, p.file);
@@ -637,6 +695,6 @@ for (const p of pages) {
 const today = new Date().toISOString().slice(0, 10);
 const urls = pages.filter((p) => p.index !== false);
 writeFileSync(join(OUT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((p) => `  <url><loc>${SITE}${p.path === "/" ? "/" : p.path}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map((p) => `  <url><loc>${SITE}${p.path === "/" ? "/" : p.path}</loc><lastmod>${today}</lastmod>${p.path === "/" ? ["fachada", "antes", "bateria", "telas", "pronto", "rua"].map((k) => `<image:image><image:loc>${SITE}${GAL}${PHOTO[k].f}</image:loc><image:caption>${esc(PHOTO[k].alt)}</image:caption></image:image>`).join("") : ""}</url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(OUT, "robots.txt"), `# Buscadores e assistentes de IA podem ler o site inteiro.\nUser-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`ok: ${pages.length} páginas`);
